@@ -1,0 +1,44 @@
+package com.example.streamdeckmb.util;
+
+/**
+ * Plantilla de configuración de la API.
+ * Copia este archivo como:
+ *   app/src/main/java/com/example/streamdeckmb/util/ApiConfig.java
+ * y ajusta BASE_URL a tu entorno.
+ *
+ * Emulador Android → http://10.0.2.2:8080/
+ * Dispositivo físico → http://IP_DE_TU_PC:PUERTO/context/
+ */
+public final class ApiConfig {
+
+	public static final String BASE_URL = "http://192.168.x.x:8080/streamdeckback/";
+	public static final int DEFAULT_USER_ID = 1;
+
+	private ApiConfig() {
+	}
+
+	/**
+	 * Une el dominio con una ruta relativa.
+	 * Si el valor ya es una URL absoluta, se usa tal cual.
+	 */
+	public static String buildUrl(String pathOrUrl) {
+		if (pathOrUrl == null || pathOrUrl.trim().isEmpty()) {
+			return null;
+		}
+
+		String path = pathOrUrl.trim();
+		if (path.startsWith("http://") || path.startsWith("https://")) {
+			return path;
+		}
+
+		String base = BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/";
+		if (path.startsWith("/")) {
+			path = path.substring(1);
+		}
+		return base + path;
+	}
+
+	public static String buildIconUrl(String cicono) {
+		return buildUrl(cicono);
+	}
+}

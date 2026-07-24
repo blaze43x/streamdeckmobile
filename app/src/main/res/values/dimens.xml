@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="section_gap">14dp</dimen>
+    <dimen name="title_height">48dp</dimen>
+    <dimen name="dropdown_height">44dp</dimen>
+    <dimen name="grid_gap">8dp</dimen>
+    <dimen name="button_icon_size">28dp</dimen>
+    <dimen name="button_label_size">10sp</dimen>
+    <dimen name="nav_button_size">36dp</dimen>
+    <dimen name="corner_stroke">1.5dp</dimen>
+</resources>

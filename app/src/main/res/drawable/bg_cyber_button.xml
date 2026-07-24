@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Thin outer frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,4h92v92h-92z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#E31C23" />
+    <!-- Top-left bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,16V4h12"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E31C23"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter" />
+    <!-- Top-right bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M96,16V4h-12"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E31C23"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter" />
+    <!-- Bottom-left bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,84v12h12"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E31C23"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter" />
+    <!-- Bottom-right bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M96,84v12h-12"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E31C23"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter" />
+</vector>

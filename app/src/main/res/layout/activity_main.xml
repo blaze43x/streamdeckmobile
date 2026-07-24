@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingTop="20dp"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="12dp">
+
+    <!-- Title -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/title_height"
+        android:background="@drawable/bg_cyber_title">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/TextAppearance.StreamDeck.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/title_stream"
+                android:textColor="@color/neon_red" />
+
+            <TextView
+                style="@style/TextAppearance.StreamDeck.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/title_deck"
+                android:textColor="@color/white" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Profile -->
+    <TextView
+        style="@style/TextAppearance.StreamDeck.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/label_perfil" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dropdown_height"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_cyber_dropdown">
+
+        <Spinner
+            android:id="@+id/spinner_profile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:paddingStart="14dp"
+            android:paddingEnd="36dp"
+            android:popupBackground="@color/panel_bg" />
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_dropdown" />
+    </FrameLayout>
+
+    <!-- Deck grid -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/section_gap"
+        android:layout_weight="1">
+
+        <GridLayout
+            android:id="@+id/deck_grid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:alignmentMode="alignBounds"
+            android:columnCount="4"
+            android:rowCount="5"
+            android:useDefaultMargins="false" />
+    </FrameLayout>
+
+    <!-- Pagination -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btn_prev_page"
+            android:layout_width="@dimen/nav_button_size"
+            android:layout_height="@dimen/nav_button_size"
+            android:background="@drawable/bg_cyber_button_ripple"
+            android:contentDescription="@string/prev_page"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_left" />
+
+        <TextView
+            android:id="@+id/text_page_indicator"
+            style="@style/TextAppearance.StreamDeck.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:textSize="13sp"
+            tools:text="1 / 5" />
+
+        <ImageButton
+            android:id="@+id/btn_next_page"
+            android:layout_width="@dimen/nav_button_size"
+            android:layout_height="@dimen/nav_button_size"
+            android:background="@drawable/bg_cyber_button_ripple"
+            android:contentDescription="@string/next_page"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_right" />
+    </LinearLayout>
+</LinearLayout>
