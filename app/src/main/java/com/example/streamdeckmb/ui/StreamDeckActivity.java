@@ -1,6 +1,8 @@
 package com.example.streamdeckmb.ui;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +35,7 @@ public class StreamDeckActivity extends AppCompatActivity {
     private static final int COLUMNS = 4;
     private static final int ROWS = 5;
     private static final int BUTTONS_PER_PAGE = COLUMNS * ROWS;
+    private static final long HIGHLIGHT_DURATION_MS = 60_000L;
 
     private GridLayout deckGrid;
     private TextView pageIndicator;
@@ -47,6 +50,10 @@ public class StreamDeckActivity extends AppCompatActivity {
     private final List<Perfil> perfiles = new ArrayList<>();
     private final List<Boton> botones = new ArrayList<>();
     private Integer selectedPerfilId;
+    private Integer selectedBotonId;
+
+    private final Handler highlightHandler = new Handler(Looper.getMainLooper());
+    private final Runnable clearHighlightRunnable = this::clearButtonHighlight;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,6 +79,12 @@ public class StreamDeckActivity extends AppCompatActivity {
             }
         });
         gridHost.post(this::renderCurrentPage);
+    }
+
+    @Override
+    protected void onDestroy() {
+        highlightHandler.removeCallbacks(clearHighlightRunnable);
+        super.onDestroy();
     }
 
     private void setupProfileSpinner() {
@@ -113,6 +126,7 @@ public class StreamDeckActivity extends AppCompatActivity {
                     return;
                 }
                 selectedPerfilId = nuevoId;
+                clearButtonHighlight();
                 cargarBotones(nuevoId);
             }
 
@@ -122,6 +136,7 @@ public class StreamDeckActivity extends AppCompatActivity {
                 botones.clear();
                 currentPage = 1;
                 totalPages = 1;
+                clearButtonHighlight();
                 renderCurrentPage();
             }
         });
@@ -251,8 +266,11 @@ public class StreamDeckActivity extends AppCompatActivity {
                     .into(iconView);
 
             buttonView.setContentDescription(getString(R.string.deck_button, label));
+            buttonView.setTag(boton.getId());
+            applyHighlightState(buttonView, boton.getId());
             buttonView.setOnClickListener(v -> {
                 if (boton.getId() != null) {
+                    selectBoton(boton.getId());
                     UrlExecutor.get("api/boton/accion/" + boton.getId());
                 }
             });
@@ -271,6 +289,41 @@ public class StreamDeckActivity extends AppCompatActivity {
             buttonView.setLayoutParams(params);
             deckGrid.addView(buttonView);
         }
+    }
+
+    private void selectBoton(int botonId) {
+        selectedBotonId = botonId;
+        highlightHandler.removeCallbacks(clearHighlightRunnable);
+        highlightHandler.postDelayed(clearHighlightRunnable, HIGHLIGHT_DURATION_MS);
+        refreshVisibleHighlights();
+    }
+
+    private void clearButtonHighlight() {
+        selectedBotonId = null;
+        highlightHandler.removeCallbacks(clearHighlightRunnable);
+        refreshVisibleHighlights();
+    }
+
+    private void refreshVisibleHighlights() {
+        if (deckGrid == null) {
+            return;
+        }
+        for (int i = 0; i < deckGrid.getChildCount(); i++) {
+            View child = deckGrid.getChildAt(i);
+            Object tag = child.getTag();
+            Integer botonId = tag instanceof Integer ? (Integer) tag : null;
+            applyHighlightState(child, botonId);
+        }
+    }
+
+    private void applyHighlightState(View buttonView, Integer botonId) {
+        boolean selected = botonId != null && botonId.equals(selectedBotonId);
+        buttonView.setBackgroundResource(selected
+                ? R.drawable.bg_cyber_button_active_ripple
+                : R.drawable.bg_cyber_button_ripple);
+        buttonView.setScaleX(selected ? 1.04f : 1f);
+        buttonView.setScaleY(selected ? 1.04f : 1f);
+        buttonView.setAlpha(selected ? 1f : 0.92f);
     }
 
     private void updatePageControls() {
